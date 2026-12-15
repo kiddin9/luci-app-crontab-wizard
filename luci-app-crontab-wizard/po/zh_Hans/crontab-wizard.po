@@ -10,14 +10,8 @@ msgstr ""
 msgid "Scheduled Tasks"
 msgstr "计划任务"
 
-msgid "Crontab Configurator"
-msgstr "任务配置向导"
-
-msgid "Graphical Crontab Configurator"
-msgstr "可视化计划任务管理"
-
-msgid "Visually manage, create, edit, and run system scheduled tasks (crontab) with quick presets and real-time schedule preview."
-msgstr "直观查看、创建、编辑、删除并一键执行 Crontab 计划任务，支持快捷预设、点击多选与下次执行时间实时预览。"
+msgid "This is the system crontab in which scheduled tasks can be defined. Visually manage, edit, and run tasks below, or edit the raw crontab file directly."
+msgstr "管理系统计划任务 (crontab)，支持可视化点选配置、快捷预设、原位编辑、一键执行以及原始配置文件直接编辑。"
 
 msgid "Configured Scheduled Tasks"
 msgstr "已配置的计划任务"
@@ -34,8 +28,8 @@ msgstr "已暂停 %d"
 msgid "+ New Task"
 msgstr "+ 新建任务"
 
-msgid "Raw File"
-msgstr "原始文件"
+msgid "Edit Raw Crontab"
+msgstr "编辑原始配置"
 
 msgid "Refresh"
 msgstr "刷新"

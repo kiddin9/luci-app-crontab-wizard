@@ -50,6 +50,41 @@ return view.extend({
 		return document.getElementById(id) || (this.rootEl ? this.rootEl.querySelector('#' + id) : null);
 	},
 
+	cleanLegacyMenuState: function() {
+		if (typeof window === 'undefined')
+			return;
+		try {
+			if (window.location && /\/admin\/system\/crontab\/.+/.test(window.location.pathname) &&
+			    typeof L !== 'undefined' && typeof L.url === 'function' &&
+			    window.history && typeof window.history.replaceState === 'function') {
+				window.history.replaceState(null, '', L.url('admin/system/crontab'));
+			}
+		} catch (e) {}
+
+		try {
+			if (window.sessionStorage) {
+				const keysToRemove = [];
+				for (let i = 0; i < window.sessionStorage.length; i++) {
+					const k = window.sessionStorage.key(i);
+					const v = k ? window.sessionStorage.getItem(k) : '';
+					if (v && v.indexOf('admin/system/crontab/wizard') !== -1)
+						keysToRemove.push(k);
+				}
+				keysToRemove.forEach(function(k) { window.sessionStorage.removeItem(k); });
+			}
+		} catch (e) {}
+
+		try {
+			if (typeof document !== 'undefined' && document.querySelector) {
+				const staleTab = document.querySelector('#tabmenu a[href*="/admin/system/crontab/wizard"]');
+				if (staleTab) {
+					const tabMenu = document.getElementById('tabmenu');
+					if (tabMenu) tabMenu.style.display = 'none';
+				}
+			}
+		} catch (e) {}
+	},
+
 	initDefaultState: function(useWildcard) {
 		this.specialMode = null;
 		if (!this.runningKeys)
@@ -2503,6 +2538,7 @@ return view.extend({
 	},
 
 	render: function(initialContent) {
+		this.cleanLegacyMenuState();
 		this.addStyles();
 		this.initDefaultState(false);
 		this.parseCrontabContent(initialContent || '');
@@ -2540,9 +2576,9 @@ return view.extend({
 		});
 
 		const root = E('div', { 'class': 'cbi-map cw-wrap' }, [
-			E('h2', {}, [ _('Graphical Crontab Configurator') ]),
+			E('h2', {}, [ _('Scheduled Tasks') ]),
 			E('div', { 'class': 'cbi-map-descr' }, [
-				_('Visually manage, create, edit, and run system scheduled tasks (crontab) with quick presets and real-time schedule preview.')
+				_('This is the system crontab in which scheduled tasks can be defined. Visually manage, edit, and run tasks below, or edit the raw crontab file directly.')
 			]),
 
 			/* Section 1: Visual Task List */
@@ -2567,7 +2603,7 @@ return view.extend({
 							'type': 'button',
 							'class': 'cbi-button cbi-button-neutral',
 							'click': function() { self.openRawModal(); }
-						}, [ _('Raw File') ]),
+						}, [ _('Edit Raw Crontab') ]),
 						E('button', {
 							'type': 'button',
 							'class': 'cbi-button cbi-button-neutral',
